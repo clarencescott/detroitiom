@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detroit Institute of Music</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">🎵 Detroit Institute of Music</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#heritage">Our Heritage</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#orchestra">Ensembles</a></li>
+        <li><a href="#portals">Portals</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero" data-aos="fade-up">
+    <h1>Celebrating Black Musical Heritage</h1>
+    <p>Learn from the masters - Discover the rich traditions of Black music while mastering your craft</p>
+    <a href="#events" class="btn">Start Your Musical Journey</a>
+  </section>
+
+  <section id="heritage" class="section" data-aos="fade-up">
+    <h2>🎵 Our Musical Heritage</h2>
+    <p>Detroit has been the birthplace of legendary musical movements - from Motown to techno. At the Detroit Institute of Music, we honor the incredible contributions of Black musicians who shaped the world of music.</p>
+    <div class="cards-container">
+      <div class="card">
+        <h3>Jazz Legends</h3>
+        <p>Learn the techniques of Miles Davis, John Coltrane, Ella Fitzgerald, and Billie Holiday</p>
+      </div>
+      <div class="card">
+        <h3>Motown Masters</h3>
+        <p>Study the songwriting and performance styles that made Detroit the Motor City of music</p>
+      </div>
+      <div class="card">
+        <h3>Gospel Foundations</h3>
+        <p>Explore the spiritual roots that influenced all American music genres</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="section" data-aos="fade-right">
+    <h2>🎭 Upcoming Events</h2>
+    <p>Experience the power of Black musical traditions through our live performances and educational events</p>
+    <div class="cards-container">
+      <div class="card">
+        <h3>Legends of Jazz</h3>
+        <p>Student showcase featuring works by Duke Ellington, Miles Davis, John Coltrane, and Nina Simone</p>
+      </div>
+      <div class="card">
+        <h3>Gospel & Spirituals Evening</h3>
+        <p>Celebrating the sacred music traditions that shaped American music history</p>
+      </div>
+      <div class="card">
+        <h3>R&B Workshop</h3>
+        <p>Learn from contemporary Black artists and explore modern musical expressions</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" class="section" data-aos="fade-left">
+    <h2>🎓 Learning Programs</h2>
+    <p>Master your instrument while exploring the rich musical heritage of Black artists and composers</p>
+    <div class="cards-container">
+      <div class="card">
+        <h3>Piano & Keys</h3>
+        <p>From classical to jazz, gospel to blues - learn the techniques that shaped musical history</p>
+      </div>
+      <div class="card">
+        <h3>Guitar & Bass</h3>
+        <p>Master the instruments that revolutionized music, from B.B. King to Jimi Hendrix</p>
+      </div>
+      <div class="card">
+        <h3>Drums & Percussion</h3>
+        <p>Explore rhythmic traditions from Africa to modern hip-hop beats</p>
+      </div>
+      <div class="card">
+        <h3>Vocal Training</h3>
+        <p>Develop your voice through gospel, R&B, jazz, and soul techniques</p>
+      </div>
+      <div class="card">
+        <h3>Music Theory & History</h3>
+        <p>Understand the cultural context and theoretical foundations of Black musical traditions</p>
+      </div>
+      <div class="card">
+        <h3>Youth Programs</h3>
+        <p>Special programs for young musicians to explore their musical heritage and talent</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="orchestra" class="section" data-aos="fade-up">
+    <h2>🎼 Ensembles & Groups</h2>
+    <p>Join our community of musicians celebrating Black musical excellence through collaborative performance</p>
+    <div class="cards-container">
+      <div class="card">
+        <h3>Jazz Ensemble</h3>
+        <p>Perform the classics of bebop, swing, and modern jazz in our student big band</p>
+      </div>
+      <div class="card">
+        <h3>Gospel Choir</h3>
+        <p>Experience the power of traditional and contemporary gospel music</p>
+      </div>
+      <div class="card">
+        <h3>R&B Band</h3>
+        <p>Explore soul, funk, and R&B with electric instruments and vocal harmonies</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portals" class="section" data-aos="zoom-in">
+    <h2>🔐 Access Your Portal</h2>
+    <p>Login to your dedicated portal to access personalized features and resources</p>
+    <div class="portal-cards">
+      <div class="portal-card instructor-portal">
+        <div class="portal-icon">👨‍🏫</div>
+        <h3>Instructor Portal</h3>
+        <p>Manage classes, track student progress, and access teaching resources</p>
+        <button class="portal-btn" id="instructor-login-btn">Access Instructor Portal</button>
+      </div>
+      <div class="portal-card student-portal">
+        <div class="portal-icon">🎓</div>
+        <h3>Student Portal</h3>
+        <p>View your progress, access lessons, and connect with instructors</p>
+        <button class="portal-btn" id="student-login-btn">Access Student Portal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Popup Modals -->
+  <!-- Instructor Login Modal -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Instructor Login</h2>
+        <span class="close-btn">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn login-btn">Sign In</button>
+          </div>
+          <div class="form-links">
+            <a href="#" id="forgot-password">Forgot Password?</a>
+            <a href="#" id="create-account">New Instructor? Request Access</a>
+          </div>
+        </form>
+        <div class="loading-spinner" id="loading-spinner" style="display: none;">
+          <div class="spinner"></div>
+          <p>Signing you in...</p>
+        </div>
+        <div class="error-message" id="error-message" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Login Modal -->
+  <div id="student-login-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Student Login</h2>
+        <span class="close-btn student-close-btn">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="student-login-form">
+          <div class="form-group">
+            <label for="student-email">Email Address</label>
+            <input type="email" id="student-email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="student-password">Password</label>
+            <input type="password" id="student-password" name="password" required>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn login-btn">Sign In</button>
+          </div>
+          <div class="form-links">
+            <a href="#" id="student-forgot-password">Forgot Password?</a>
+            <a href="#" id="student-register">New Student? Register Here</a>
+          </div>
+        </form>
+        <div class="loading-spinner" id="student-loading-spinner" style="display: none;">
+          <div class="spinner"></div>
+          <p>Signing you in...</p>
+        </div>
+        <div class="error-message" id="student-error-message" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="contact" class="section" data-aos="fade-up">
+    <h2>📞 Start Your Musical Journey</h2>
+    <p>Ready to learn from the masters and explore your musical heritage? Contact us today to begin</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <h3>📧 Email</h3>
+        <p>info@detroitinstituteofmusic.org</p>
+      </div>
+      <div class="contact-item">
+        <h3>📍 Location</h3>
+        <p>Detroit, MI - Heart of Musical Innovation</p>
+      </div>
+      <div class="contact-item">
+        <h3>📞 Phone</h3>
+        <p>(313) 555-MUSIC</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Detroit Institute of Music | Celebrating Black Musical Excellence</p>
+    <p>Proudly Created by <a href="https://bioglytchstudios.github.io" style="color: crimson;">Bioglytch Studios</a></p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

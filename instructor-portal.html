@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instructor Portal - Detroit Institute of Music</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="portal-styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar portal-nav">
+      <div class="logo">🎵 Detroit Institute of Music</div>
+      <div class="nav-right">
+        <div class="user-info">
+          <span class="welcome-text">Welcome, <span id="instructor-name">Instructor</span></span>
+          <button class="logout-btn" id="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="portal-container">
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#dashboard" class="nav-item active" data-section="dashboard">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+          </a></li>
+          <li><a href="#classes" class="nav-item" data-section="classes">
+            <i class="fas fa-chalkboard-teacher"></i> My Classes
+          </a></li>
+          <li><a href="#students" class="nav-item" data-section="students">
+            <i class="fas fa-users"></i> Students
+          </a></li>
+          <li><a href="#schedule" class="nav-item" data-section="schedule">
+            <i class="fas fa-calendar-alt"></i> Schedule
+          </a></li>
+          <li><a href="#resources" class="nav-item" data-section="resources">
+            <i class="fas fa-music"></i> Resources
+          </a></li>
+          <li><a href="#profile" class="nav-item" data-section="profile">
+            <i class="fas fa-user-cog"></i> Profile
+          </a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="content-section active">
+        <div class="section-header">
+          <h1>Dashboard</h1>
+          <p>Welcome to your instructor portal</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="total-students">0</h3>
+              <p>Total Students</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="active-classes">0</h3>
+              <p>Active Classes</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="upcoming-lessons">0</h3>
+              <p>This Week</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="rating">5.0</h3>
+              <p>Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-content">
+          <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list" id="activity-list">
+              <!-- Activity items will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="upcoming-schedule">
+            <h2>Today's Schedule</h2>
+            <div class="schedule-list" id="todays-schedule">
+              <!-- Schedule items will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Classes Section -->
+      <section id="classes" class="content-section">
+        <div class="section-header">
+          <h1>My Classes</h1>
+          <button class="btn primary-btn" id="add-class-btn">
+            <i class="fas fa-plus"></i> Add New Class
+          </button>
+        </div>
+        
+        <div class="classes-grid" id="classes-grid">
+          <!-- Classes will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Students Section -->
+      <section id="students" class="content-section">
+        <div class="section-header">
+          <h1>Students</h1>
+          <div class="search-bar">
+            <input type="text" id="student-search" placeholder="Search students...">
+          </div>
+        </div>
+        
+        <div class="students-table">
+          <table id="students-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Instrument</th>
+                <th>Level</th>
+                <th>Last Lesson</th>
+                <th>Progress</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody">
+              <!-- Students will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Schedule Section -->
+      <section id="schedule" class="content-section">
+        <div class="section-header">
+          <h1>Schedule</h1>
+          <button class="btn primary-btn" id="add-lesson-btn">
+            <i class="fas fa-plus"></i> Schedule Lesson
+          </button>
+        </div>
+        
+        <div class="calendar-container">
+          <div id="calendar">
+            <!-- Calendar will be implemented with JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Resources Section -->
+      <section id="resources" class="content-section">
+        <div class="section-header">
+          <h1>Teaching Resources</h1>
+          <button class="btn primary-btn" id="upload-resource-btn">
+            <i class="fas fa-upload"></i> Upload Resource
+          </button>
+        </div>
+        
+        <div class="resources-grid">
+          <div class="resource-category">
+            <h3>Sheet Music</h3>
+            <div class="resource-list" id="sheet-music-list">
+              <!-- Resources will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="resource-category">
+            <h3>Audio Files</h3>
+            <div class="resource-list" id="audio-files-list">
+              <!-- Resources will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="resource-category">
+            <h3>Practice Exercises</h3>
+            <div class="resource-list" id="exercises-list">
+              <!-- Resources will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Section -->
+      <section id="profile" class="content-section">
+        <div class="section-header">
+          <h1>Profile Settings</h1>
+        </div>
+        
+        <div class="profile-content">
+          <form id="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="lastName" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="specialization">Musical Specialization</label>
+              <select id="specialization" name="specialization">
+                <option value="">Select your specialty</option>
+                <option value="piano">Piano</option>
+                <option value="guitar">Guitar</option>
+                <option value="drums">Drums</option>
+                <option value="vocals">Vocals</option>
+                <option value="bass">Bass</option>
+                <option value="saxophone">Saxophone</option>
+                <option value="trumpet">Trumpet</option>
+                <option value="violin">Violin</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="bio">Biography</label>
+              <textarea id="bio" name="bio" rows="4" placeholder="Tell students about your musical background and teaching philosophy"></textarea>
+            </div>
+            
+            <button type="submit" class="btn primary-btn">Save Changes</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay" style="display: none;">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <script src="portal-script.js"></script>
+</body>
+</html>

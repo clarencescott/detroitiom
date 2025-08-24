@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal - Detroit Institute of Music</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="student-portal-styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar portal-nav">
+      <div class="logo">🎵 Detroit Institute of Music</div>
+      <div class="nav-right">
+        <div class="user-info">
+          <span class="welcome-text">Welcome, <span id="student-name">Student</span></span>
+          <button class="logout-btn" id="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="portal-container">
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#dashboard" class="nav-item active" data-section="dashboard">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+          </a></li>
+          <li><a href="#lessons" class="nav-item" data-section="lessons">
+            <i class="fas fa-music"></i> My Lessons
+          </a></li>
+          <li><a href="#progress" class="nav-item" data-section="progress">
+            <i class="fas fa-chart-line"></i> Progress
+          </a></li>
+          <li><a href="#practice" class="nav-item" data-section="practice">
+            <i class="fas fa-headphones"></i> Practice Room
+          </a></li>
+          <li><a href="#assignments" class="nav-item" data-section="assignments">
+            <i class="fas fa-tasks"></i> Assignments
+          </a></li>
+          <li><a href="#schedule" class="nav-item" data-section="schedule">
+            <i class="fas fa-calendar-alt"></i> Schedule
+          </a></li>
+          <li><a href="#resources" class="nav-item" data-section="resources">
+            <i class="fas fa-book"></i> Resources
+          </a></li>
+          <li><a href="#profile" class="nav-item" data-section="profile">
+            <i class="fas fa-user-cog"></i> Profile
+          </a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="content-section active">
+        <div class="section-header">
+          <h1>Dashboard</h1>
+          <p>Welcome to your musical journey</p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-music"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="total-lessons">0</h3>
+              <p>Lessons Completed</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="practice-hours">0</h3>
+              <p>Practice Hours</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="achievements">0</h3>
+              <p>Achievements</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="progress-level">Beginner</h3>
+              <p>Current Level</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-content">
+          <div class="upcoming-lessons">
+            <h2>Upcoming Lessons</h2>
+            <div class="lesson-list" id="upcoming-lessons-list">
+              <!-- Lesson items will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="recent-practice">
+            <h2>Recent Practice Sessions</h2>
+            <div class="practice-list" id="recent-practice-list">
+              <!-- Practice items will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <h2>Quick Actions</h2>
+          <div class="action-buttons">
+            <button class="action-btn" onclick="startPracticeSession()">
+              <i class="fas fa-play"></i> Start Practice
+            </button>
+            <button class="action-btn" onclick="viewAssignments()">
+              <i class="fas fa-tasks"></i> View Assignments
+            </button>
+            <button class="action-btn" onclick="contactInstructor()">
+              <i class="fas fa-message"></i> Contact Instructor
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lessons Section -->
+      <section id="lessons" class="content-section">
+        <div class="section-header">
+          <h1>My Lessons</h1>
+          <div class="lesson-filters">
+            <select id="lesson-filter">
+              <option value="all">All Lessons</option>
+              <option value="completed">Completed</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="missed">Missed</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="lessons-grid" id="lessons-grid">
+          <!-- Lessons will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Progress Section -->
+      <section id="progress" class="content-section">
+        <div class="section-header">
+          <h1>Progress Tracking</h1>
+        </div>
+        
+        <div class="progress-overview">
+          <div class="progress-card">
+            <h3>Overall Progress</h3>
+            <div class="progress-circle">
+              <div class="circle-progress" data-progress="65">
+                <span class="progress-text">65%</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="skills-progress">
+            <h3>Skill Development</h3>
+            <div class="skill-item">
+              <span>Rhythm</span>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width: 80%"></div>
+              </div>
+              <span>80%</span>
+            </div>
+            <div class="skill-item">
+              <span>Melody</span>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width: 70%"></div>
+              </div>
+              <span>70%</span>
+            </div>
+            <div class="skill-item">
+              <span>Harmony</span>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width: 60%"></div>
+              </div>
+              <span>60%</span>
+            </div>
+            <div class="skill-item">
+              <span>Technique</span>
+              <div class="skill-bar">
+                <div class="skill-fill" style="width: 75%"></div>
+              </div>
+              <span>75%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="achievements-section">
+          <h3>Achievements</h3>
+          <div class="achievements-grid" id="achievements-grid">
+            <!-- Achievements will be populated by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Practice Room Section -->
+      <section id="practice" class="content-section">
+        <div class="section-header">
+          <h1>Practice Room</h1>
+          <button class="btn primary-btn" id="start-practice-btn">
+            <i class="fas fa-play"></i> Start New Session
+          </button>
+        </div>
+        
+        <div class="practice-tools">
+          <div class="metronome-card">
+            <h3>Metronome</h3>
+            <div class="metronome-controls">
+              <button class="metronome-btn" id="metronome-play">
+                <i class="fas fa-play"></i>
+              </button>
+              <div class="tempo-control">
+                <input type="range" id="tempo-slider" min="60" max="200" value="120">
+                <span id="tempo-display">120 BPM</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="tuner-card">
+            <h3>Tuner</h3>
+            <div class="tuner-display">
+              <div class="note-display" id="note-display">A4</div>
+              <div class="frequency-display" id="frequency-display">440 Hz</div>
+              <button class="tuner-btn" id="tuner-start">
+                <i class="fas fa-microphone"></i> Start Tuner
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="practice-history">
+          <h3>Practice History</h3>
+          <div class="practice-chart">
+            <canvas id="practice-chart" width="400" height="200"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Assignments Section -->
+      <section id="assignments" class="content-section">
+        <div class="section-header">
+          <h1>Assignments</h1>
+          <div class="assignment-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="filter-btn" data-filter="overdue">Overdue</button>
+          </div>
+        </div>
+        
+        <div class="assignments-list" id="assignments-list">
+          <!-- Assignments will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Schedule Section -->
+      <section id="schedule" class="content-section">
+        <div class="section-header">
+          <h1>My Schedule</h1>
+          <button class="btn primary-btn" id="book-lesson-btn">
+            <i class="fas fa-plus"></i> Book Lesson
+          </button>
+        </div>
+        
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <button class="calendar-nav" id="prev-month">&lt;</button>
+            <h3 id="current-month">August 2025</h3>
+            <button class="calendar-nav" id="next-month">&gt;</button>
+          </div>
+          <div class="calendar-grid" id="calendar-grid">
+            <!-- Calendar will be populated by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Resources Section -->
+      <section id="resources" class="content-section">
+        <div class="section-header">
+          <h1>Learning Resources</h1>
+          <div class="resource-search">
+            <input type="text" id="resource-search" placeholder="Search resources...">
+          </div>
+        </div>
+        
+        <div class="resources-tabs">
+          <button class="tab-btn active" data-tab="sheet-music">Sheet Music</button>
+          <button class="tab-btn" data-tab="exercises">Exercises</button>
+          <button class="tab-btn" data-tab="recordings">Recordings</button>
+          <button class="tab-btn" data-tab="videos">Video Lessons</button>
+        </div>
+
+        <div class="resources-content">
+          <div class="tab-content active" id="sheet-music">
+            <div class="resources-grid" id="sheet-music-grid">
+              <!-- Sheet music will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="tab-content" id="exercises">
+            <div class="resources-grid" id="exercises-grid">
+              <!-- Exercises will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="tab-content" id="recordings">
+            <div class="resources-grid" id="recordings-grid">
+              <!-- Recordings will be populated by JavaScript -->
+            </div>
+          </div>
+          
+          <div class="tab-content" id="videos">
+            <div class="resources-grid" id="videos-grid">
+              <!-- Videos will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Section -->
+      <section id="profile" class="content-section">
+        <div class="section-header">
+          <h1>My Profile</h1>
+        </div>
+        
+        <div class="profile-content">
+          <div class="profile-info">
+            <div class="profile-avatar">
+              <div class="avatar-circle">
+                <i class="fas fa-user"></i>
+              </div>
+              <button class="change-avatar-btn">Change Photo</button>
+            </div>
+            
+            <form id="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="first-name">First Name</label>
+                  <input type="text" id="first-name" name="firstName" required>
+                </div>
+                <div class="form-group">
+                  <label for="last-name">Last Name</label>
+                  <input type="text" id="last-name" name="lastName" required>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="instrument">Primary Instrument</label>
+                  <select id="instrument" name="instrument">
+                    <option value="">Select your instrument</option>
+                    <option value="piano">Piano</option>
+                    <option value="guitar">Guitar</option>
+                    <option value="drums">Drums</option>
+                    <option value="vocals">Vocals</option>
+                    <option value="bass">Bass</option>
+                    <option value="saxophone">Saxophone</option>
+                    <option value="trumpet">Trumpet</option>
+                    <option value="violin">Violin</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="level">Skill Level</label>
+                  <select id="level" name="level">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="goals">Musical Goals</label>
+                <textarea id="goals" name="goals" rows="3" placeholder="What do you hope to achieve through your musical studies?"></textarea>
+              </div>
+              
+              <button type="submit" class="btn primary-btn">Save Changes</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay" style="display: none;">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <script src="student-portal-script.js"></script>
+</body>
+</html>
